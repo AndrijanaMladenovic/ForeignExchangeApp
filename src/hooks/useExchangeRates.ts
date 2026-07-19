@@ -1,6 +1,6 @@
 
 import { useQuery } from "@tanstack/react-query";
-import { getHistoricalRates, getLatestRates } from "../services/currencyApi";
+import { getCurrencies, getHistoricalRates, getLatestRates } from "../services/currencyApi";
 
 
 export function useExchangeRates(baseCurrency: string) {
@@ -31,4 +31,12 @@ export function useHistoricalRates(
         quoteCurrency,}
       ),
   });
+}
+
+export function useCurrencies(){
+  return useQuery({
+    queryKey:["getCurrency"],
+    queryFn:()=>getCurrencies(),
+    staleTime: 1000 * 60 * 60,
+  })
 }

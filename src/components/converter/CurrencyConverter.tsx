@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useExchangeRates } from "../../hooks/useExchangeRates";
+import { useCurrencies, useExchangeRates } from "../../hooks/useExchangeRates";
 import CurrencyCard from "./CurrencyCard";
 import iconExchange from "../../assets/images/icon-exchange.svg";
 import ConversionSummary from "./ConversionSummary";
@@ -10,21 +10,37 @@ function CurrencyConverter({
   setSelectedCurrency,
   receiveCurrency,
   setReceiveCurrency,
+  sendAmount,
+  setSendAmount,
 }: CurrencyStateProps) {
-  const { data, isPending, isError, error } =
-    useExchangeRates(selectedCurrency);
+  const {
+    data: rates = [],
+    isPending: isRatesPending,
+    isError: isRatesError,
+    error: ratesError,
+  } = useExchangeRates(selectedCurrency);
+  const {
+    data: currencies = [],
+    isPending: isCurrenciesPending,
+    isError: isCurrenciesError,
+    error: currenciesError,
+  } = useCurrencies();
+
   const [isOpen, setIsOpen] = useState(false);
   const [isReceiveOpen, setIsReceiveOpen] = useState(false);
 
-  const [sendAmount, setSendAmount] = useState("1000");
-
-  if (isPending) {
+  if (isRatesPending || isCurrenciesPending) {
     return <p>Loading currencies</p>;
   }
-  if (isError) {
-    return <p>{error.message}</p>;
+
+  if (isRatesError) {
+    return <p>{ratesError.message}</p>;
   }
-  const selectedRate = data.find(
+
+  if (isCurrenciesError) {
+    return <p>{currenciesError.message}</p>;
+  }
+  const selectedRate = rates.find(
     (item) => item.quote === receiveCurrency,
   )?.rate;
 
@@ -46,7 +62,7 @@ function CurrencyConverter({
           currency={selectedCurrency}
           amount={sendAmount}
           isOpen={isOpen}
-          data={data}
+          data={currencies}
           editable
           onToggle={() => setIsOpen((prev) => !prev)}
           onSelect={(currency) => {
@@ -67,7 +83,7 @@ function CurrencyConverter({
           amount={receiveAmount}
           editable={false}
           isOpen={isReceiveOpen}
-          data={data}
+          data={currencies}
           onToggle={() => setIsReceiveOpen((prev) => !prev)}
           onSelect={(currency) => {
             setReceiveCurrency(currency);

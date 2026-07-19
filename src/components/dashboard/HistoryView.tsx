@@ -2,10 +2,14 @@ import { useState } from "react";
 
 import { calculateHistoryStats, getPastDate } from "../../utils/date";
 import { useHistoricalRates } from "../../hooks/useExchangeRates";
-import type { CurrencyPairProps, TimeRange } from "../../types/currency";
+import type {
+  CurrencyPairProps,
+  HistoryDateItem,
+  TimeRange,
+} from "../../types/currency";
 
 function HistoryView({ selectedCurrency, receiveCurrency }: CurrencyPairProps) {
-  const historyDate = [
+  const historyDate: HistoryDateItem[] = [
     { name: "1D", value: getPastDate({ days: 1 }) },
     { name: "1W", value: getPastDate({ days: 7 }) },
     { name: "1M", value: getPastDate({ months: 1 }) },

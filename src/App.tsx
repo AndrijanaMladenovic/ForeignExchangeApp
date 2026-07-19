@@ -8,6 +8,8 @@ const queryClient = new QueryClient();
 function App() {
   const [selectedCurrency, setSelectedCurrency] = useState("USD");
   const [receiveCurrency, setReceiveCurrency] = useState("EUR");
+
+  const [sendAmount, setSendAmount] = useState("1000");
   return (
     <QueryClientProvider client={queryClient}>
       <Header />
@@ -19,10 +21,13 @@ function App() {
             setSelectedCurrency={setSelectedCurrency}
             receiveCurrency={receiveCurrency}
             setReceiveCurrency={setReceiveCurrency}
+            sendAmount={sendAmount}
+            setSendAmount={setSendAmount}
           />
           <Dashboard
             selectedCurrency={selectedCurrency}
             receiveCurrency={receiveCurrency}
+            sendAmount={sendAmount}
           />
         </div>
       </main>

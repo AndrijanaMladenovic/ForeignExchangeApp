@@ -11,7 +11,7 @@ export type CurrencyCardProps = {
   currency: string;
   amount: string;
   isOpen: boolean;
-  data: ExchangeRate[];
+  data: Currency[];
   editable: boolean;
   onToggle: () => void;
   onSelect: (currency: string) => void;
@@ -48,11 +48,18 @@ export type CurrencyStateProps = {
   setSelectedCurrency: Dispatch<SetStateAction<string>>;
   receiveCurrency: string;
   setReceiveCurrency: Dispatch<SetStateAction<string>>;
+  sendAmount:string,
+  setSendAmount:Dispatch<SetStateAction<string>>
 };
 
 export type CurrencyPairProps = {
   selectedCurrency: string;
   receiveCurrency: string;
+ 
+       
+};
+export type CurrencyPairWithAmountProps = CurrencyPairProps & {
+  sendAmount: string;
 };
 
 export type ExchangeRateHistory={
@@ -60,10 +67,15 @@ export type ExchangeRateHistory={
   baseCurrency:string,
   quoteCurrency:string
 }
-
-export type TimeRange = "1D" | "1W" | "1M" | "3M" | "1Y" | "5Y";
-
-export type HistoryDateItem = {
-  name: TimeRange;
-  value: string;
+export type Currency = {
+  iso_code: string;
+  name: string;
+  symbol: string;
 };
+
+  export type TimeRange = "1D" | "1W" | "1M" | "3M" | "1Y" | "5Y";
+
+  export type HistoryDateItem = {
+    name: TimeRange;
+    value: string;
+  };
