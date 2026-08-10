@@ -210,3 +210,12 @@ letter-spacing: 0px;
 
 
 }
+
+.conversionLogCard{
+  background-color: var(--color-neutral-600);
+   border: 1px var(--color-neutral-500) solid;
+    border-radius: 10px;
+   display: flex;
+   justify-content: space-between;
+   padding: 10px;
+}

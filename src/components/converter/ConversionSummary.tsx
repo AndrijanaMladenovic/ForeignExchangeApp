@@ -1,20 +1,26 @@
-import { useExchangeRates } from "../../hooks/useExchangeRates";
 import type { ConversionSummaryProps } from "../../types/currency";
 
 function ConversionSummary({
   selectedCurrency,
   receiveCurrency,
   receiveAmount,
+  sendAmount,
+  addConversionLog,
+  selectedRate,
+  toggleFavorite,
 }: ConversionSummaryProps) {
+  console.log(typeof selectedRate);
   return (
     <div className="flex justify-between col-span-full border-t-2 border-dashed border-neutral-400 pt-3.5">
       <div>
         <h1>
-          1 {selectedCurrency} = {receiveAmount} {receiveCurrency}
+          1 {selectedCurrency} = {selectedRate?.toFixed(4)} {receiveCurrency}
         </h1>
       </div>
       <div className="flex items-center gap-5">
-        <button className="buttonPrimary flex gap-1 items-center">
+        <button
+          onClick={() => toggleFavorite(selectedCurrency, receiveCurrency)}
+          className="buttonPrimary flex gap-1 items-center">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="16"
@@ -28,7 +34,18 @@ function ConversionSummary({
           </svg>
           FAVORITE
         </button>
-        <button className="buttonSecondary">LOG CONVERSION</button>
+        <button
+          className="buttonSecondary"
+          onClick={() =>
+            addConversionLog(
+              selectedCurrency,
+              receiveCurrency,
+              sendAmount,
+              receiveAmount,
+            )
+          }>
+          LOG CONVERSION
+        </button>
       </div>
     </div>
   );

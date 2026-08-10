@@ -1,10 +1,15 @@
 import { useCurrencies, useExchangeRates } from "../../hooks/useExchangeRates";
-import type { CurrencyPairWithAmountProps } from "../../types/currency";
+import type {
+  Currency,
+  CurrencyPairWithAmountProps,
+} from "../../types/currency";
 import starFilled from "../../assets/images/icon-star-filled.svg";
+import emptyStar from "../../assets/images/icon-star.svg";
 function CompareView({
   selectedCurrency,
+  favorites,
   sendAmount,
-  receiveCurrency,
+  toggleFavorite,
 }: CurrencyPairWithAmountProps) {
   const {
     data: rates = [],
@@ -36,7 +41,12 @@ function CompareView({
         multi-currency {sendAmount} from
         {selectedCurrency}
       </h1>
-      {currencies.map((item) => {
+      {currencies.map((item: Currency) => {
+        const isFavorite = favorites.some(
+          (favorite) =>
+            favorite.baseCurrency === selectedCurrency &&
+            favorite.quoteCurrency === item.iso_code,
+        );
         const rate = rates.find(
           (rateItem) => rateItem.quote === item.iso_code,
         )?.rate;
@@ -65,8 +75,13 @@ function CompareView({
                 <span>{convertedAmount}</span>
                 <span> @{rate?.toFixed(4)}</span>
               </div>
-              <button>
-                <img src={starFilled} alt="" />
+              <button
+                onClick={() => toggleFavorite(selectedCurrency, item.iso_code)}>
+                {isFavorite ? (
+                  <img src={starFilled} alt="" />
+                ) : (
+                  <img src={emptyStar} alt="" />
+                )}
               </button>
             </div>
           </div>

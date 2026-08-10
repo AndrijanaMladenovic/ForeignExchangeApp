@@ -1,7 +1,7 @@
 import { useExchangeRates } from "../../hooks/useExchangeRates";
 
 function MarketTicker() {
-  const { data, isPending, isError, error } = useExchangeRates();
+  const { data, isPending, isError, error } = useExchangeRates("USD");
   if (isPending) {
     return <p>Loading currencies</p>;
   }

@@ -3,7 +3,7 @@ import MarketTickerItem from "./MarketTickerItem";
 import logo from "../../assets/images/logo.svg";
 import { useExchangeRates } from "../../hooks/useExchangeRates";
 function Header() {
-  const { data, isPending, isError, error } = useExchangeRates();
+  const { data, isPending, isError, error } = useExchangeRates("USD");
   if (isPending) {
     return <p>Loading currencies</p>;
   }

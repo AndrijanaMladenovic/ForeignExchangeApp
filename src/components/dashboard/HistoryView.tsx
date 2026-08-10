@@ -7,6 +7,7 @@ import type {
   HistoryDateItem,
   TimeRange,
 } from "../../types/currency";
+import HistoryChart from "./HistoryChart";
 
 function HistoryView({ selectedCurrency, receiveCurrency }: CurrencyPairProps) {
   const historyDate: HistoryDateItem[] = [
@@ -42,45 +43,53 @@ function HistoryView({ selectedCurrency, receiveCurrency }: CurrencyPairProps) {
     return <p>{error.message}</p>;
   }
   const historyTabs = calculateHistoryStats(data);
-
+  console.log(historyTabs);
   return (
-    <div className="flex gap-10 pt-5">
-      {historyTabs?.map((tabs) => {
-        return (
-          <div key={tabs.name} className="historyCard gap-4 flex ">
-            <p className=" uppercase text-neutral-50 textPreset4">
-              {tabs.name}
-            </p>
-            <span
-              className={
-                tabs.isPositive === true
-                  ? "text-green-500"
-                  : tabs.isPositive === false
-                    ? "text-red-500"
-                    : "text-white"
-              }>
-              {tabs.value}
-            </span>
-          </div>
-        );
-      })}
-      <div className="flex gap-4 bg-neutral-700 rounded-2xl">
-        {historyDate.map((date) => {
+    <>
+      <div className="flex gap-10 pt-5 ">
+        {historyTabs?.map((tabs) => {
           return (
-            <button
-              className={
-                date.name === activeDate
-                  ? "bg-neutral-500 p-3 rounded-b-lg rounded-t-lg "
-                  : "bg-transparent p-3"
-              }
-              onClick={() => setActiveDate(date.name)}
-              key={date.value}>
-              {date.name}
-            </button>
+            <div key={tabs.name} className="historyCard gap-4 flex ">
+              <p className=" uppercase text-neutral-50 textPreset4">
+                {tabs.name}
+              </p>
+              <span
+                className={
+                  tabs.isPositive === true
+                    ? "text-green-500"
+                    : tabs.isPositive === false
+                      ? "text-red-500"
+                      : "text-white"
+                }>
+                {tabs.value}
+              </span>
+            </div>
           );
         })}
+        <div className="flex gap-4 bg-neutral-700 rounded-2xl">
+          {historyDate.map((date) => {
+            return (
+              <button
+                className={
+                  date.name === activeDate
+                    ? "bg-neutral-500 p-3 rounded-b-lg rounded-t-lg "
+                    : "bg-transparent p-3"
+                }
+                onClick={() => setActiveDate(date.name)}
+                key={date.value}>
+                {date.name}
+              </button>
+            );
+          })}
+        </div>
       </div>
-    </div>
+      <HistoryChart
+        data={data}
+        activeDate={activeDate}
+        selectedCurrency={selectedCurrency}
+        receiveCurrency={receiveCurrency}
+      />
+    </>
   );
 }
 

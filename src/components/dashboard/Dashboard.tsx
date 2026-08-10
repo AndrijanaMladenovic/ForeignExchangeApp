@@ -1,7 +1,6 @@
 import { useState } from "react";
 import DashboardTabs from "./DashboardTabs";
 import type {
-  CurrencyPairProps,
   CurrencyPairWithAmountProps,
   DashboardTab,
 } from "../../types/currency";
@@ -14,11 +13,22 @@ function Dashboard({
   selectedCurrency,
   receiveCurrency,
   sendAmount,
+  favorites,
+  toggleFavorite,
+  conversionLogs,
+  clearConversionLogs,
+  deleteConversionLog,
 }: CurrencyPairWithAmountProps) {
   const [activeTab, setActiveTab] = useState<DashboardTab>("history");
+
   return (
     <div>
-      <DashboardTabs activeTab={activeTab} setActiveTab={setActiveTab} />
+      <DashboardTabs
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        favorites={favorites}
+        conversionLogs={conversionLogs}
+      />
       {activeTab === "history" && (
         <HistoryView
           selectedCurrency={selectedCurrency}
@@ -30,10 +40,20 @@ function Dashboard({
           selectedCurrency={selectedCurrency}
           sendAmount={sendAmount}
           receiveCurrency={receiveCurrency}
+          toggleFavorite={toggleFavorite}
+          favorites={favorites}
         />
       )}
-      {activeTab === "favorites" && <FavoritesView />}
-      {activeTab === "log" && <ConversionLogView />}
+      {activeTab === "favorites" && (
+        <FavoritesView favorites={favorites} toggleFavorite={toggleFavorite} />
+      )}
+      {activeTab === "log" && (
+        <ConversionLogView
+          deleteConversionLog={deleteConversionLog}
+          clearConversionLogs={clearConversionLogs}
+          conversionLogs={conversionLogs}
+        />
+      )}
     </div>
   );
 }

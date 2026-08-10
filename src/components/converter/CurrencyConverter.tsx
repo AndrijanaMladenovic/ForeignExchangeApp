@@ -12,6 +12,8 @@ function CurrencyConverter({
   setReceiveCurrency,
   sendAmount,
   setSendAmount,
+  toggleFavorite,
+  addConversionLog,
 }: CurrencyStateProps) {
   const {
     data: rates = [],
@@ -28,7 +30,6 @@ function CurrencyConverter({
 
   const [isOpen, setIsOpen] = useState(false);
   const [isReceiveOpen, setIsReceiveOpen] = useState(false);
-
   if (isRatesPending || isCurrenciesPending) {
     return <p>Loading currencies</p>;
   }
@@ -93,118 +94,13 @@ function CurrencyConverter({
         <ConversionSummary
           selectedCurrency={selectedCurrency}
           receiveCurrency={receiveCurrency}
-          receiveAmount={selectedRate?.toFixed(2) ?? "0"}
+          receiveAmount={receiveAmount}
+          toggleFavorite={toggleFavorite}
+          sendAmount={sendAmount}
+          addConversionLog={addConversionLog}
+          selectedRate={selectedRate}
         />
       </div>
-
-      {/* <div className="p-5 bg-neutral-700 flex items-center gap-10">
-        <div className="border h-[118px] bg-neutral-600 border-neutral-500 rounded-2xl flex items-center justify-between p-5">
-          <div>
-            <h1 className="text-white">SEND</h1>
-            <span className="text-white  text-5xl">1,000</span>
-          </div>
-
-          <div className="relative border-neutral-400 rounded-2xl bg-neutral-500 p-2">
-            <button
-              type="button"
-              onClick={() => setIsOpen((prev) => !prev)}
-              className="flex items-center gap-2 text-white">
-              <img
-                className="h-6 w-6 rounded-full object-cover"
-                src={`https://purecatamphetamine.github.io/country-flag-icons/1x1/${selectedCurrency.slice(
-                  0,
-                  2,
-                )}.svg`}
-                alt=""
-              />
-
-              <span>{selectedCurrency}</span>
-              <img src={iconChevron} alt="" />
-            </button>
-
-            {isOpen && (
-              <div className="absolute top-full z-10 bg-neutral-600">
-                {data.map((item) => (
-                  <button
-                    key={item.quote}
-                    type="button"
-                    onClick={() => {
-                      setSelectedCurrency(item.quote);
-                      setIsOpen(false);
-                    }}
-                    className="flex w-full items-center gap-2 p-2 text-white">
-                    <img
-                      className="h-6 w-6 rounded-full object-cover"
-                      src={`https://purecatamphetamine.github.io/country-flag-icons/1x1/${item.quote.slice(
-                        0,
-                        2,
-                      )}.svg`}
-                      alt="country fleg"
-                    />
-
-                    <span>{item.quote}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-        <div className="border bg-neutral-600 border-neutral-500  rounded-2xl p-5">
-          <img src={iconExchange} alt="" />
-        </div>
-        {/*  drugi convertor */}
-      {/* <div className="border h-[118px] bg-neutral-600 border-neutral-500 rounded-2xl flex items-center justify-between p-5">
-          <div>
-            <h1 className="text-white">RECEIVE</h1>
-            <span className="text-green-500  text-5xl">1,000</span>
-          </div>
-
-          <div className="relative border-neutral-400 rounded-2xl bg-neutral-500 p-6">
-            <button
-              type="button"
-              onClick={() => setIsReceiveOpen((prev) => !prev)}
-              className="flex items-center gap-2 text-white">
-              <img
-                className="h-6 w-6 rounded-full object-cover"
-                src={`https://purecatamphetamine.github.io/country-flag-icons/1x1/${receiveCurrency.slice(
-                  0,
-                  2,
-                )}.svg`}
-                alt=""
-              />
-
-              <span>{receiveCurrency}</span>
-              <img src={iconChevron} alt="" />
-            </button>
-
-            {isReceiveOpen && (
-              <div className="absolute top-full z-10 bg-neutral-600">
-                {data.map((item) => (
-                  <button
-                    key={item.quote}
-                    type="button"
-                    onClick={() => {
-                      setReceiveCurrency(item.quote);
-                      setIsReceiveOpen(false);
-                    }}
-                    className="flex w-full items-center gap-2 p-2 text-white">
-                    <img
-                      className="h-6 w-6 rounded-full object-cover"
-                      src={`https://purecatamphetamine.github.io/country-flag-icons/1x1/${item.quote.slice(
-                        0,
-                        2,
-                      )}.svg`}
-                      alt="country fleg"
-                    />
-
-                    <span>{item.quote}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      </div> */}
     </div>
   );
 }
